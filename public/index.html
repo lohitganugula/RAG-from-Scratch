@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocSearch — RAG-Powered PDF Search</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo-mark">R</div>
+    <span class="logo-text">Doc<span>Search</span></span>
+    <div id="health-badge" class="health-badge"></div>
+  </header>
+
+  <!-- HERO -->
+  <div id="hero">
+    <h1 class="hero-title">Search your<br><span>documents</span></h1>
+    <p class="hero-sub">// LangChain · FAISS · HuggingFace Embeddings · RAG</p>
+
+    <!-- Upload -->
+    <div id="upload-zone">
+      <input type="file" id="file-input" accept=".pdf,.txt,.md">
+      <div class="upload-icon">📄</div>
+      <div class="upload-label">
+        <strong>Drop a PDF here</strong> or click to upload
+        <span class="upload-formats">PDF · TXT · MD &nbsp;·&nbsp; max 20 MB</span>
+      </div>
+      <div id="upload-progress" class="upload-progress" style="display:none">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span id="progress-label">Processing…</span>
+      </div>
+      <div id="file-status"></div>
+    </div>
+
+    <!-- Search bar -->
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="Ask anything about your document…" disabled autocomplete="off"/>
+      <button id="search-btn" disabled title="Search (Enter)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+    <p class="search-hint" id="search-hint" style="display:none">Press <kbd>Enter</kbd> to search</p>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results-section"></div>
+
+  <footer>crafted by <span>lohit ganugula</span> · RAG from scratch · Node.js · LangChain · FAISS</footer>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>
